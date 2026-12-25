@@ -39,4 +39,13 @@ public final class ServiceReservations {
     public synchronized List<Reservation> lister() {
         return List.copyOf(reservations);
     }
+
+    public synchronized List<Reservation> listerParMateriel(String code) {
+        if (code == null || !catalogue.containsKey(code)) {
+            throw new IllegalArgumentException("Matériel inconnu");
+        }
+        return reservations.stream()
+            .filter(reservation -> reservation.materiel().equals(code))
+            .toList();
+    }
 }
